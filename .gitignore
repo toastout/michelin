@@ -1,0 +1,2 @@
+# Git의 감시 목록에서 .firebase 폴더를 제거한다 (실제 폴더는 삭제되지 않음!).
+git rm -r --cached .firebase
