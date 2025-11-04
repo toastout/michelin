@@ -1,0 +1,142 @@
+/* public/style.css (v15.1 - 모바일 반응형 최종 스타일) */
+@font-face {
+    font-family: 'Ownglyph_ParkDaHyun';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+}
+
+:root {
+    --primary-bg: #fdfbff;
+    --secondary-bg: #ffffff;
+    --primary-text: #333;
+    --secondary-text: #666;
+    --accent-color: #ff87ab;
+    --border-color: #f0e8f3;
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    --font-main: 'Ownglyph_ParkDaHyun', cursive;
+    --button-color: #d1c4e9; /* 연보라색 */
+    --button-hover-color: #b39ddb;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--primary-bg);
+    color: var(--primary-text);
+    margin: 0;
+    /* [수정] 범인이었던 padding 제거! */
+    display: flex; /* 자식 요소를 정렬하기 위해 flex 유지 */
+    justify-content: center; /* 수평 중앙 정렬 */
+    align-items: center; /* 수직 중앙 정렬 */
+    min-height: 100vh;
+    -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none;
+}
+
+.container {
+    background-color: var(--secondary-bg);
+    padding: 2rem;
+    border-radius: 20px;
+    border: 2px solid #f0f0f0;
+    box-shadow: var(--shadow);
+    width: 90%; /* 화면 너비의 90%를 차지하도록 변경 */
+    max-width: 564px; /* 최대 너비는 그대로 유지 */
+    margin: 2rem auto; /* 상하 여백과 자동 수평 정렬 */
+    text-align: center;
+    position: relative;
+}
+
+h1, h2 { color: var(--primary-text); font-weight: normal; }
+h1 { font-size: 2.5rem; color: var(--accent-color); }
+h2 { 
+    font-size: 1.5rem; 
+    border-bottom: 2px dashed var(--border-color); 
+    padding-bottom: 0.5rem; 
+    margin-top: 2.5rem; 
+    margin-bottom: 1rem;
+    text-align: left;
+}
+
+.welcome-message {
+    background-color: #fff0f5; color: #c51162;
+    padding: 1rem; border-radius: 12px;
+    margin: 1rem 0 1.5rem 0;
+}
+
+.header { position: absolute; top: 20px; right: 20px; display: flex; gap: 10px; }
+.header button {
+    background-color: #fff; border: 1px solid #eee; border-radius: 50%;
+    width: 44px; height: 44px; font-size: 22px; cursor: pointer;
+    display: flex; justify-content: center; align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.header button:hover { transform: scale(1.1); box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+
+.accordion { margin-top: 1rem; }
+.accordion-item button.accordion-header {
+    width: 100%; background-color: var(--border-color); border: none;
+    padding: 1rem; text-align: left; font-size: 1.2rem;
+    font-family: var(--font-main); cursor: pointer;
+    transition: background-color 0.2s; border-radius: 12px; margin-top: 0.5rem; position: relative;
+}
+.accordion-item button.accordion-header::after { content: '▼'; position: absolute; right: 1rem; transition: transform 0.3s; }
+.accordion-item button.accordion-header.active::after { transform: rotate(180deg); }
+.accordion-panel {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.3s ease-out; background-color: #fdfcff;
+}
+.status-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 1rem; }
+.status-btn {
+    flex: 1 1 120px; padding: 0.75rem; border: 2px solid var(--border-color);
+    border-radius: 10px; cursor: pointer; background-color: var(--secondary-bg);
+    transition: all 0.2s; font-size: 1.1rem; font-family: var(--font-main);
+}
+.status-btn:hover { border-color: var(--accent-color); transform: translateY(-2px); }
+.status-btn.selected {
+    background-color: var(--accent-color); color: white;
+    font-weight: bold; border-color: var(--accent-color);
+}
+.update-btn {
+    width: 100%; padding: 1rem; border: none; border-radius: 12px;
+    background-color: var(--button-color); color: #333;
+    font-size: 1.3rem; font-family: var(--font-main);
+    cursor: pointer; transition: background-color 0.2s; margin-top: 1.5rem;
+}
+.update-btn:hover { background-color: var(--button-hover-color); }
+
+.log-section { text-align: left; max-height: 300px; overflow-y: auto; }
+#log-list { list-style: none; padding: 0; margin-top: 1rem; }
+#log-list li { padding: 0.75rem; border-bottom: 1px dashed #eee; font-size: 1.1rem; }
+
+.summary-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.summary-section { text-align: left; font-size: 1.1rem; }
+.summary-item { display: flex; justify-content: space-between; padding: 0.2rem 0; }
+
+.archive-section { text-align: left; }
+#archive-list { list-style: none; padding: 0; margin-top: 1rem; }
+#archive-list li {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.75rem; border-bottom: 1px dashed #eee;
+    font-size: 1rem; color: var(--secondary-text);
+}
+.nickname { font-weight: bold; }
+.status-text { text-align: right; }
+
+/* --- [v15.1 모바일 반응형 수정] --- */
+@media (max-width: 600px) {
+    body {
+        align-items: flex-start; /* [추가] 모바일에서는 상단에 붙도록 정렬 변경 */
+    }
+    .container {
+        padding: 1.5rem;
+        margin: 1rem auto; /* [수정] 모바일 상하 여백 줄이기 */
+        width: 100%; /* [추가] 화면에 꽉 차도록 너비 조정 */
+        box-sizing: border-box; /* [추가] padding이 너비를 넘어가지 않도록 설정 */
+    }
+    .summary-wrapper {
+        grid-template-columns: 1fr; /* 화면이 좁아지면 1열로 변경! */
+        gap: 0; /* 간격 제거 */
+    }
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.3rem; }
+}

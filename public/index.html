@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>오늘의 펠시는?</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        document.addEventListener('contextmenu', function(event) { event.preventDefault(); });
+    </script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <button id="main-link-btn" title="돌아가기">🍞</button>
+            <button id="admin-reset-btn" title="데이터 초기화">🫠</button>
+        </div>
+        
+        <h1>오늘의 펠시는?</h1>
+        <div id="welcome-message" class="welcome-message"></div>
+
+        <!-- 실시간 로그 -->
+        <div class="log-section">
+            <h2>실시간 로그</h2>
+            <ul id="log-list"></ul>
+        </div>
+
+        <!-- 상태 선택 영역 -->
+        <div class="action-section">
+            <h2>나의 상태 기록하기</h2>
+            <div id="status-accordion" class="accordion"></div>
+            <button id="update-status-btn" class="update-btn">상태를 선택하고 클릭!</button>
+        </div>
+
+        <!-- 집계 섹션 -->
+        <div class="summary-wrapper">
+            <div class="summary-section">
+                <h2 id="period-summary-title">시간대별 집계</h2>
+                <div id="period-summary"></div>
+            </div>
+            <div class="summary-section">
+                <h2>전체 집계</h2>
+                <div id="total-summary"></div>
+            </div>
+        </div>
+
+        <!-- 어제의 기록 -->
+        <div class="archive-section">
+            <h2>어제의 펠시들</h2>
+            <ul id="archive-list"></ul>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-functions.js"></script>
+    <script>
+      const firebaseConfig = {
+		  apiKey: "AIzaSyB1QFJlPVNZ2qglIwsq38mCupC3ocHEB34",
+		  authDomain: "toast-in.firebaseapp.com",
+		  projectId: "toast-in",
+		  storageBucket: "toast-in.firebasestorage.app",
+		  messagingSenderId: "1068240263569",
+		  appId: "1:1068240263569:web:9017d594e1805788dfe230",
+		  measurementId: "G-70Q3CN78BT"
+	  };
+      firebase.initializeApp(firebaseConfig);
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
